@@ -1,3 +1,28 @@
+/* Barra de filtros */
+.filter-bar {
+  @apply flex flex-wrap justify-center gap-3 mb-8;
+}
+
+.filter-btn {
+  @apply px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 cursor-pointer;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  border-color: rgba(2, 110, 0, 0.25);
+}
+
+.filter-btn:hover {
+  border-color: #026e00;
+  color: #026e00;
+  background-color: rgba(2, 110, 0, 0.05);
+}
+
+.filter-btn-active,
+.filter-btn-active:hover {
+  background-color: #026e00;
+  color: #ffffff;
+  border-color: #026e00;
+}
+
 /* Grid de proyectos */
 .projects-grid {
   @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;

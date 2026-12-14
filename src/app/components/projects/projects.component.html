@@ -8,8 +8,22 @@
       </p>
     </div>
 
+    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+      @for (option of filterOptions; track option.value) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.filter-btn-active]="selectedFilter() === option.value"
+          [attr.aria-pressed]="selectedFilter() === option.value"
+          (click)="setFilter(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+
     <div class="projects-grid">
-      @for (project of projects; track project.title) {
+      @for (project of filteredProjects(); track project.title) {
         <article class="project-card">
           <div class="project-content">
             <h3 class="project-title">{{ project.title }}</h3>
@@ -24,13 +38,13 @@
 
           <div class="project-links">
             @if (project.githubUrl) {
-              <a [href]="project.githubUrl" target="_blank" class="link-btn">
+              <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <i class="bx bxl-github text-lg"></i> Código
               </a>
             }
 
             @if (project.liveUrl) {
-              <a [href]="project.liveUrl" target="_blank" class="link-btn link-btn-primary">
+              <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-primary">
                 <i class="bx bx-link-external text-lg"></i> Demo
               </a>
             }
