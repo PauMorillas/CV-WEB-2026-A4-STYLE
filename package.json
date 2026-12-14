@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy": "ng deploy --base-href=/CV-WEB-2026-A4-STYLE/"
   },
   "prettier": {
     "printWidth": 100,
@@ -39,6 +40,7 @@
     "@angular/cli": "^21.1.0",
     "@angular/compiler-cli": "^21.1.0",
     "@angular/material": "^21.1.1",
+    "angular-cli-ghpages": "^3.1.2",
     "autoprefixer": "^10.4.23",
     "gh-pages": "^6.3.0",
     "jsdom": "^27.1.0",
